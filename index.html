@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070611" />
+    <meta name="description" content="LIMBO — an interactive particle universe controlled by your movement." />
+    <title>LIMBO — A Living Universe</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="universe"></canvas>
+      <div class="noise"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="LIMBO home"><span class="brand-eye">◉</span> LIMBO<span class="brand-dot">.</span></a>
+        <div class="top-tag"><span class="live-dot"></span> INTERACTIVE UNIVERSE</div>
+        <button id="fullscreenBtn" class="icon-btn" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+      </header>
+
+      <main class="layout">
+        <section class="intro">
+          <p class="eyebrow"><span></span> EXPERIMENT 001 / DIGITAL LIFE</p>
+          <h1>A universe<br />in <em>your hands.</em></h1>
+          <p class="subtitle">Move. Explore. Create.<br />A living field of particles that responds to you in real time.</p>
+          <div class="hero-actions">
+            <button id="startBtn" class="primary-btn"><span>▶</span> Enter the universe</button>
+            <button id="cameraBtn" class="secondary-btn">◎ Enable hand tracking</button>
+          </div>
+          <p id="status" class="status"><span class="status-dot"></span> Mouse interaction active</p>
+          <div class="mini-stats">
+            <div><strong id="particleStat">18,000</strong><span>PARTICLES</span></div>
+            <div><strong id="fpsStat">60</strong><span>FPS TARGET</span></div>
+            <div><strong>∞</strong><span>POSSIBILITIES</span></div>
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <div class="panel-heading"><div><span class="tiny-spark">✦</span><span>SHAPE YOUR WORLD</span></div><span class="panel-index">01—05</span></div>
+          <div class="world-grid">
+            <button class="world-card selected" data-world="eye"><span class="world-art art-eye">◉</span><span>Cosmic Eye</span><small>01 / OBSERVE</small></button>
+            <button class="world-card" data-world="galaxy"><span class="world-art art-galaxy">✧</span><span>Galaxy</span><small>02 / EXPLORE</small></button>
+            <button class="world-card" data-world="flower"><span class="world-art art-flower">✿</span><span>Bloom</span><small>03 / GROW</small></button>
+            <button class="world-card" data-world="portal"><span class="world-art art-portal">◎</span><span>Portal</span><small>04 / TRAVEL</small></button>
+            <button class="world-card" data-world="vortex"><span class="world-art art-vortex">〰</span><span>Vortex</span><small>05 / RELEASE</small></button>
+          </div>
+          <div class="panel-divider"></div>
+          <div class="slider-row"><div><label for="particleRange">Particle density</label><output id="particleValue">18,000</output></div><input id="particleRange" type="range" min="4000" max="30000" step="1000" value="18000" /></div>
+          <div class="slider-row"><div><label for="glowRange">Glow intensity</label><output id="glowValue">1.4×</output></div><input id="glowRange" type="range" min="0.4" max="2.5" step="0.1" value="1.4" /></div>
+          <div class="slider-row"><div><label for="speedRange">Universe speed</label><output id="speedValue">1.0×</output></div><input id="speedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" /></div>
+          <div class="panel-footer"><span class="key-hint">MOVE CURSOR TO INTERACT</span><button id="randomBtn" class="random-btn">✦ Randomize</button></div>
+        </section>
+      </main>
+
+      <div class="bottom-note"><span class="line"></span><span>YOU ARE NOT LOOKING AT THE UNIVERSE.</span><em>YOU ARE MOVING IT.</em><span class="line"></span></div>
+      <div id="cameraWrap" class="camera-wrap hidden">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-label"><span class="live-dot"></span> HAND TRACKING <button id="closeCamera" aria-label="Close camera">×</button></div>
+      </div>
+      <div id="toast" class="toast"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
